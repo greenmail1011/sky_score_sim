@@ -139,23 +139,33 @@
   #simPanel.min .hd{border-radius:11px}
   #simPanel .hd .sp{flex:1}
   #simPanel .hd button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:6px;padding:2px 9px;cursor:pointer;font-weight:800}
-  #simPanel .body{padding:10px}
-  #simPanel .rems{display:flex;gap:10px;justify-content:center;align-items:flex-end}
-  #simPanel .rc{flex:1;background:#fff;border-radius:10px;padding:8px 8px 10px;color:#222;position:relative}
-  #simPanel .rc h4{margin:0 0 6px;text-align:center;font-size:14px;padding:3px;border-radius:5px}
-  #simPanel .rc.sub h4{background:#9bdcd2}  #simPanel .rc.main h4{background:#f6b8c8}
-  #simPanel .rc .tag{position:absolute;bottom:0;left:0;right:0;text-align:center;font-weight:800;font-size:13px;padding:2px;border-radius:0 0 8px 8px}
-  #simPanel .rc.sub .tag{background:#fff59a} #simPanel .rc.main .tag{background:#f6b8c8}
-  #simPanel .btns{position:relative;height:150px;margin-bottom:22px}
-  #simPanel .k{position:absolute;border-radius:50%;border:5px solid #222;background:#111;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;transition:transform .05s}
-  #simPanel .k:active,#simPanel .k.dn{transform:scale(.92);filter:brightness(1.5)}
-  #simPanel .k small{position:absolute;top:-17px;background:#fff;border:1px solid #c33;color:#c00;font-size:11px;padding:0 4px;border-radius:2px;white-space:nowrap}
-  #simPanel .k.g{left:8px;top:22px;width:40px;height:40px;border-color:#2ecc71;box-shadow:0 0 8px #2ecc71}
-  #simPanel .k.bl{right:8px;top:22px;width:40px;height:40px;border-color:#3b82f6;box-shadow:0 0 8px #3b82f6}
-  #simPanel .k.sc{left:50%;margin-left:-37px;top:62px;width:74px;height:74px;border-color:#ef4444;box-shadow:0 0 12px #ef4444}
-  #simPanel .k.wh{left:50%;margin-left:-17px;top:104px;width:34px;height:34px;border-color:#eee;box-shadow:0 0 8px #fff;display:none}
-  #simPanel .main .k.wh{display:grid}
-  #simPanel .main .k.sc{top:52px;width:66px;height:66px;margin-left:-33px}
+  #simPanel .body{padding:10px;max-height:calc(100vh - 70px);overflow-y:auto}
+  #simPanel .rems{display:flex;gap:16px;justify-content:center;align-items:flex-start}
+  #simPanel .rc{position:relative;flex:none;width:170px;height:340px;border-radius:4px;overflow:visible;color:#222;
+    background-color:#f0f1f1;
+    background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px),radial-gradient(rgba(255,255,255,.95) 1px,transparent 1.5px),linear-gradient(135deg,#fbfbfb,#e4e5e6);
+    background-size:5px 5px,7px 7px,100% 100%;background-position:0 0,2px 3px,0 0;
+    box-shadow:0 6px 14px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.12),inset 0 -6px 10px rgba(0,0,0,.08)}
+  #simPanel .tape{position:absolute;left:0;right:0;display:grid;place-items:center;text-align:center;color:#111;font-weight:900;
+    font-family:"Kaiti TC","BiauKai","DFKai-SB","Noto Serif TC","Comic Sans MS",cursive;box-shadow:0 1px 2px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55);letter-spacing:1px}
+  #simPanel .tape.top{top:0;height:30px;font-size:18px;border-radius:4px 4px 0 0}
+  #simPanel .tape.top.b{background:#93d9d1}  #simPanel .tape.top.r{background:#f7b9cb}
+  #simPanel .tape.mid{top:196px;height:40px;font-size:17px;background:#93d9d1;line-height:1.1}
+  #simPanel .tape.bot{height:58px;font-size:30px;border-radius:0 0 3px 3px}
+  #simPanel .rc.main .tape.bot{top:238px;background:#f7b9cb;height:62px}
+  #simPanel .rc.sub .tape.bot{top:262px;background:#f6ee9a;height:70px}
+  #simPanel .k{position:absolute;border-radius:50%;border:5px solid #8d9094;cursor:pointer;display:grid;place-items:center;color:#fff;
+    background:radial-gradient(circle at 38% 30%,#4d4d4d 0,#1b1b1b 45%,#060606 100%);
+    box-shadow:0 0 0 4px #0a0a0a,0 4px 6px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.25);transition:transform .05s,border-color .05s,box-shadow .05s}
+  #simPanel .k:active,#simPanel .k.dn{transform:scale(.93);border-color:#fff;box-shadow:0 0 0 4px #0a0a0a,0 0 12px 3px rgba(255,255,255,.85),inset 0 2px 3px rgba(255,255,255,.4)}
+  #simPanel .k small{position:absolute;background:#fff;border:2px solid #d9363e;color:#2347b8;font:800 13px/1.15 "Kaiti TC","BiauKai","DFKai-SB","Comic Sans MS",cursive;padding:1px 6px;border-radius:3px;white-space:nowrap;transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.25);pointer-events:none}
+  #simPanel .k.g{left:22px;top:60px;width:26px;height:26px}
+  #simPanel .k.g small{left:-14px;top:-27px}
+  #simPanel .k.bl{left:112px;top:64px;width:26px;height:26px}
+  #simPanel .k.bl small{left:-8px;top:-27px}
+  #simPanel .k.sc{left:68px;top:108px;width:50px;height:50px;border-width:7px}
+  #simPanel .k.sc small{left:-40px;top:-26px}
+  #simPanel .k.wh{left:82px;top:166px;width:18px;height:18px;border-width:4px}
   #simPanel .rings{display:flex;gap:10px;justify-content:center;margin:0 0 8px}
   #simPanel .ringbox{flex:1;text-align:center}
   #simPanel .ringbox .lbl{font-size:11px;opacity:.8}
@@ -174,14 +184,15 @@
 
   const el = document.createElement('div'); el.id = 'simPanel';
   function rem(team, name, tag){
-    return `<div class="rc ${name==='主控'?'main':'sub'}" data-t="${team}">
-      <h4>${team==='r'?'紅隊':'藍隊'}</h4>
-      <div class="btns">
-        <div class="k g" data-a="viol"><small>違規</small></div>
-        <div class="k bl" data-a="minus"><small>扣分</small></div>
-        <div class="k sc" data-a="score"><small>得分</small></div>
-        <div class="k wh" data-a="white" title="短按：暫停／繼續；長按 1.5 秒：開始（待機時）或終止（比賽中）"></div>
-      </div><div class="tag">${tag}</div></div>`;
+    const main = name==='主控';
+    return `<div class="rc ${main?'main':'sub'}" data-t="${team}">
+      <div class="tape top ${team}">${team==='r'?'紅隊':'藍隊'}</div>
+      <div class="k g" data-a="viol"><small>違規</small></div>
+      <div class="k bl" data-a="minus"><small>扣分</small></div>
+      <div class="k sc" data-a="score"><small>得分</small></div>
+      <div class="k wh" data-a="white" title="${main?'短按：暫停／繼續；長按約 2 秒：開始（待機時）或終止（比賽中）':'副控小圓鈕：實機測試無任何功能（不送封包變化）'}"></div>
+      ${main?'<div class="tape mid">開始．暫停．終止</div><div class="tape bot">主控</div>':'<div class="tape bot">副控</div>'}
+    </div>`;
   }
   el.innerHTML = `
     <div class="hd"><span>🎮 模擬硬體遙控器</span><span class="sp"></span><span id="simLink" style="font-size:12px"></span><button id="simMin">－</button></div>
@@ -191,7 +202,7 @@
         <div class="ringbox"><div class="lbl">紅隊球門環（示意）</div><div class="ring" id="ringR"><div class="dig" id="digR">00</div></div></div>
       </div>
       <div class="rems">${rem('b','副控','副控')}${rem('r','主控','開始．暫停．終止　主控')}</div>
-      <div class="hint">綠＝違規（按住 1 秒＝累計歸零）｜藍＝扣分｜紅大鍵＝得分｜主控白鍵：長按 1.5 秒＝開始（待機時）／終止（比賽中），短按＝暫停／繼續。快捷鍵：1 紅得分　2 藍得分　3 紅違規　4 藍違規　5 紅扣分　6 藍扣分　0 白鍵短按　9 白鍵長按</div>
+      <div class="hint">綠＝違規（長按約 2 秒＝累計歸零）｜藍＝扣分｜紅大鍵＝得分｜主控白色小圓鈕：長按約 2 秒＝開始（待機時）／終止（比賽中），短按＝暫停／繼續｜副控小圓鈕：無功能。快捷鍵：1 紅得分　2 藍得分　3 紅違規　4 藍違規　5 紅扣分　6 藍扣分　0 白鍵短按　9 白鍵長按</div>
       <div class="row">
         <label>時間(秒)<input type="number" id="simDur" min="10" max="600" value="${H.dur}"></label>
         <label>時鐘<select id="simSpd"><option value="1">×1</option><option value="2">×2</option><option value="5">×5</option></select></label>
@@ -207,6 +218,22 @@
       <div class="lg" id="simLg"></div>
     </div>`;
   document.body.appendChild(el);
+
+  /* 下方工具列加「🔧 訊號監看」按鈕（模擬版專用，原本要從計分紀錄視窗或 Ctrl+Shift+D 才開得到） */
+  (function(){
+    function addBtn(){
+      if(document.getElementById('simMonBtn')) return true;
+      const ref=[...document.querySelectorAll('button.sm-btn')].find(b=>(b.getAttribute('onclick')||'').includes('openOfflineModal'));
+      if(!ref) return false;
+      const b=document.createElement('button');
+      b.className='sm-btn'; b.id='simMonBtn'; b.textContent='🔧 訊號監看';
+      b.title='開啟計分器訊號監看（記錄每個封包的變化）';
+      b.onclick=()=>{ if(typeof openHwMon==='function') openHwMon(); };
+      ref.parentNode.insertBefore(b,ref);
+      return true;
+    }
+    if(!addBtn()){ let n=0; const t=setInterval(()=>{ if(addBtn()||++n>40) clearInterval(t); },250); }
+  })();
 
   /* 拖曳／縮小 */
   (function(){
@@ -225,12 +252,12 @@
       const a = k.dataset.a; let t0=0, timer=null, longDone=false;
       k.addEventListener('pointerdown',e=>{
         e.preventDefault(); k.setPointerCapture(e.pointerId); k.classList.add('dn'); t0=Date.now(); longDone=false;
-        if(a==='viol'){ timer=setTimeout(()=>{ longDone=true; viol(team,true); },1000); }
-        if(a==='white'){ timer=setTimeout(()=>{ longDone=true; whiteLong(); },1500); }
+        if(a==='viol'){ timer=setTimeout(()=>{ longDone=true; viol(team,true); },2000); }
+        if(a==='white'){ if(team==='r') timer=setTimeout(()=>{ longDone=true; whiteLong(); },2000); }
       });
       const up=()=>{ k.classList.remove('dn'); if(timer){ clearTimeout(timer); timer=null; }
         if(!t0) return; t0=0; if(longDone) return;
-        if(a==='score') score(team); else if(a==='minus') minus(team); else if(a==='viol') viol(team,false); else if(a==='white') whiteClick(); };
+        if(a==='score') score(team); else if(a==='minus') minus(team); else if(a==='viol') viol(team,false); else if(a==='white'){ if(team==='r') whiteClick(); else note('副控小圓鈕：實機沒有功能，硬體不理會'); } };
       k.addEventListener('pointerup',up); k.addEventListener('pointercancel',()=>{ k.classList.remove('dn'); clearTimeout(timer); t0=0; });
     });
   });

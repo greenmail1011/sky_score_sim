@@ -150,22 +150,22 @@
     font-family:"Kaiti TC","BiauKai","DFKai-SB","Noto Serif TC","Comic Sans MS",cursive;box-shadow:0 1px 2px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.55);letter-spacing:1px}
   #simPanel .tape.top{top:0;height:30px;font-size:18px;border-radius:4px 4px 0 0}
   #simPanel .tape.top.b{background:#93d9d1}  #simPanel .tape.top.r{background:#f7b9cb}
-  #simPanel .tape.mid{top:196px;height:40px;font-size:17px;background:#93d9d1;line-height:1.1}
+  #simPanel .tape.mid{top:204px;height:38px;font-size:17px;background:#93d9d1;line-height:1.1}
   #simPanel .tape.bot{height:58px;font-size:30px;border-radius:0 0 3px 3px}
-  #simPanel .rc.main .tape.bot{top:238px;background:#f7b9cb;height:62px}
+  #simPanel .rc.main .tape.bot{top:244px;height:60px;background:#f7b9cb;height:62px}
   #simPanel .rc.sub .tape.bot{top:262px;background:#f6ee9a;height:70px}
-  #simPanel .k{position:absolute;border-radius:50%;border:5px solid #8d9094;cursor:pointer;display:grid;place-items:center;color:#fff;
+  #simPanel .k{box-sizing:border-box;position:absolute;border-radius:50%;border:5px solid #8d9094;cursor:pointer;display:grid;place-items:center;color:#fff;
     background:radial-gradient(circle at 38% 30%,#4d4d4d 0,#1b1b1b 45%,#060606 100%);
     box-shadow:0 0 0 4px #0a0a0a,0 4px 6px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.25);transition:transform .05s,border-color .05s,box-shadow .05s}
   #simPanel .k:active,#simPanel .k.dn{transform:scale(.93);border-color:#fff;box-shadow:0 0 0 4px #0a0a0a,0 0 12px 3px rgba(255,255,255,.85),inset 0 2px 3px rgba(255,255,255,.4)}
   #simPanel .k small{position:absolute;background:#fff;border:2px solid #d9363e;color:#2347b8;font:800 13px/1.15 "Kaiti TC","BiauKai","DFKai-SB","Comic Sans MS",cursive;padding:1px 6px;border-radius:3px;white-space:nowrap;transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.25);pointer-events:none}
-  #simPanel .k.g{left:22px;top:60px;width:26px;height:26px}
-  #simPanel .k.g small{left:-14px;top:-27px}
-  #simPanel .k.bl{left:112px;top:64px;width:26px;height:26px}
-  #simPanel .k.bl small{left:-8px;top:-27px}
-  #simPanel .k.sc{left:68px;top:108px;width:50px;height:50px;border-width:7px}
+  #simPanel .k.g{left:30px;top:56px;width:34px;height:34px}
+  #simPanel .k.g small{left:50%;top:-27px;transform:translateX(-50%) rotate(-2deg)}
+  #simPanel .k.bl{left:106px;top:56px;width:34px;height:34px}
+  #simPanel .k.bl small{left:50%;top:-27px;transform:translateX(-50%) rotate(-2deg)}
+  #simPanel .k.sc{left:60px;top:116px;width:50px;height:50px;border-width:7px}
   #simPanel .k.sc small{left:-40px;top:-26px}
-  #simPanel .k.wh{left:82px;top:166px;width:18px;height:18px;border-width:4px}
+  #simPanel .k.wh{left:74px;top:176px;width:22px;height:22px;border-width:4px}
   #simPanel .rings{display:flex;gap:10px;justify-content:center;margin:0 0 8px}
   #simPanel .ringbox{flex:1;text-align:center}
   #simPanel .ringbox .lbl{font-size:11px;opacity:.8}

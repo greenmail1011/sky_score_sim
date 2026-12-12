@@ -152,8 +152,8 @@
   #simPanel .tape.top.b{background:#93d9d1}  #simPanel .tape.top.r{background:#f7b9cb}
   #simPanel .tape.mid{top:204px;height:38px;font-size:17px;background:#93d9d1;line-height:1.1}
   #simPanel .tape.bot{height:58px;font-size:30px;border-radius:0 0 3px 3px}
-  #simPanel .rc.main .tape.bot{top:244px;height:60px;background:#f7b9cb;height:62px}
-  #simPanel .rc.sub .tape.bot{top:262px;background:#f6ee9a;height:70px}
+  #simPanel .rc.main .tape.bot{top:242px;height:62px;background:#f7b9cb;height:62px}
+  #simPanel .rc.sub .tape.bot{top:204px;background:#f6ee9a;height:100px}
   #simPanel .k{box-sizing:border-box;position:absolute;border-radius:50%;border:5px solid #8d9094;cursor:pointer;display:grid;place-items:center;color:#fff;
     background:radial-gradient(circle at 38% 30%,#4d4d4d 0,#1b1b1b 45%,#060606 100%);
     box-shadow:0 0 0 4px #0a0a0a,0 4px 6px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.25);transition:transform .05s,border-color .05s,box-shadow .05s}

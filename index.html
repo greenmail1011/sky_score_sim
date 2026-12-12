@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>計分板｜選擇賽場</title>
+<script>/* 舊連結（帶 ?game=）直接進計分板 */
+if(/[?&]game=/.test(location.search)) location.replace('計分板.html'+location.search);</script>
+<style>
+  :root{ --bg:#0b1020; --sf:#151b2e; --bdr:#2a3350; --tx:#e8ecf8; --muted:#8a93b0; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+        gap:22px; padding:24px; color:var(--tx);
+        background:
+          radial-gradient(circle at 50% 32%, rgba(34,211,238,.14), transparent 42%),
+          linear-gradient(rgba(129,140,248,.06) 1px, transparent 1px) 0 0/44px 44px,
+          linear-gradient(90deg, rgba(129,140,248,.06) 1px, transparent 1px) 0 0/44px 44px,
+          var(--bg); font-family:system-ui,"Noto Sans TC",sans-serif; }
+  h1{ margin:0; font-size:clamp(1.4rem,4vw,2.2rem); }
+  .sub{ color:var(--muted); font-size:.95rem; text-align:center; max-width:560px; line-height:1.6; }
+  .msg{ background:#3b1d1d; border:1px solid #7f2a2a; color:#fecaca; padding:10px 16px; border-radius:10px; max-width:560px; text-align:center; display:none; }
+  .courts{ display:flex; gap:20px; flex-wrap:wrap; justify-content:center; width:100%; max-width:760px; }
+  .court{ flex:1 1 280px; display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+  .court button{ font:inherit; font-size:clamp(1.8rem,6vw,3rem); font-weight:800; padding:34px 10px; border-radius:18px;
+        border:2px solid var(--bdr); background:var(--sf); color:var(--tx); cursor:pointer; transition:.15s; }
+  .court button:hover:not(:disabled){ border-color:#6366f1; background:#1c2340; }
+  .court button:disabled{ opacity:.45; cursor:not-allowed; }
+  /* A 綠、B 紫：和計分板、觀眾頁的賽場標示同色 */
+  #btn-A{ border-color:#16a34a; background:#0f2a1a; }
+  #btn-B{ border-color:#9333ea; background:#24123a; }
+  #btn-A:hover:not(:disabled){ background:#14532d !important; border-color:#22c55e !important; }
+  #btn-B:hover:not(:disabled){ background:#3b1d63 !important; border-color:#a855f7 !important; }
+  .court .st{ text-align:center; font-size:.95rem; color:var(--muted); min-height:1.3em; }
+  .court.busy .st{ color:#fca5a5; }
+  .court.free .st{ color:#86efac; }
+  .court .take{ align-self:center; background:none; border:0; border-radius:0; font-weight:400; color:var(--muted); font-size:.8rem; text-decoration:underline; cursor:pointer; padding:2px; display:none; }
+  .court.busy .take{ display:inline; }
+  .test{ color:var(--muted); font-size:.9rem; }
+  .test a{ color:#818cf8; }
+  /* 台灣無人機競技發展協會 logo：圖是白底正方形，裁成圓形就不會在深色背景露出白角 */
+  /* logo 呼吸燈：後面一層很淡的光暈，5 秒一次慢慢亮起再暗下，若有似無 */
+  .logo-wrap{ position:relative; display:grid; place-items:center; margin:18px 0 6px; }
+  .logo-wrap::after{ content:''; position:absolute; inset:-20%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(56,189,248,.6) 0%, rgba(99,102,241,.3) 45%, transparent 70%);
+    filter:blur(18px); opacity:.25; animation:logoBreath 5s ease-in-out infinite; }
+  .logo-wrap .logo{ position:relative; z-index:1; animation:logoRing 5s ease-in-out infinite; }
+  @keyframes logoBreath{ 0%,100%{ opacity:.22; transform:scale(.96); } 50%{ opacity:.9; transform:scale(1.04); } }
+  @keyframes logoRing{
+    0%,100%{ box-shadow:0 0 0 2px rgba(125,211,252,.25), 0 0 20px rgba(34,211,238,.2), 0 6px 24px rgba(0,0,0,.45); }
+    50%   { box-shadow:0 0 0 3px rgba(165,230,253,.7), 0 0 50px rgba(34,211,238,.6), 0 6px 24px rgba(0,0,0,.45); } }
+  @media (prefers-reduced-motion:reduce){ .logo-wrap::after,.logo-wrap .logo{ animation:none; } }
+  .logo{ width:clamp(170px,min(32vw,34vh),300px); height:auto; aspect-ratio:1; border-radius:50%; object-fit:cover; box-shadow:0 0 0 3px rgba(34,211,238,.35), 0 0 46px rgba(34,211,238,.35), 0 6px 24px rgba(0,0,0,.45); }
+</style></head>
+<body>
+  <div class="logo-wrap"><img class="logo" src="tucda_logo.png" alt="台灣無人機競技發展協會 TUCDA"></div>
+  <h1>選擇賽場</h1>
+  <div class="sub">已有人使用中的賽場無法選擇，避免兩台計分板互相干擾。</div>
+  <div class="msg" id="msg"></div>
+  <div class="courts">
+    <div class="court" id="court-A"><button id="btn-A" disabled>A 賽場</button><div class="st">連線中…</div><button class="take" id="take-A">狀況異常？強制接管</button></div>
+    <div class="court" id="court-B"><button id="btn-B" disabled>B 賽場</button><div class="st">連線中…</div><button class="take" id="take-B">狀況異常？強制接管</button></div>
+  </div>
+  <div class="test">沒有要占用賽場、只是測試？<a href="計分板.html">開啟獨立測試房間</a></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="sim/firebase_config.js"></script><script src="sim/fake_firebase.js"></script>
+  <script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBQ4QyYvy5PGY1hiXZJxV4Dr4gAt2g6l1Y",
+    authDomain: "drone-scoreboard-5231d.firebaseapp.com",
+    databaseURL: "https://drone-scoreboard-5231d-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "drone-scoreboard-5231d",
+    storageBucket: "drone-scoreboard-5231d.firebasestorage.app",
+    messagingSenderId: "881579466304",
+    appId: "1:881579466304:web:d8295a34070557569b49a5"
+  };
+  /* 賽場資料：games/_config(_test)/courts/{A|B}/{code,lock}。github.io 測試版用獨立位置 */
+  const CFG = /github\.io$/.test(location.hostname) ? 'games/_config_test/courts/' : 'games/_config/courts/';
+  function genId(n){
+    const a = new Uint32Array(n); crypto.getRandomValues(a);
+    return Array.from(a, x=>(x%36).toString(36)).join('').toUpperCase();
+  }
+  const SID = (()=>{ try{ let v = sessionStorage.getItem('simds_sid'); if(!v){ v = genId(12); sessionStorage.setItem('simds_sid', v); } return v; }catch(e){ return genId(12); } })();
+
+  try{
+    const m = sessionStorage.getItem('simds_court_msg');
+    if(m){ const el = document.getElementById('msg'); el.textContent = m; el.style.display = 'block'; sessionStorage.removeItem('simds_court_msg'); }
+  }catch(e){}
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  /* 進入賽場：要向雲端取得賽場固定碼。網路斷了或卡住時（雲端 4 秒沒回應），改用這台電腦上次進過這個賽場時記下的碼，
+     照樣能進入（計分板本身可離線運作，連網後自動同步）；這台電腦從沒進過這個賽場才會請你先連網。 */
+  const codeKey = c => 'simds_court_code_'+CFG+c;
+  function go(c, code, takeover){
+    try{ localStorage.setItem(codeKey(c), code); }catch(e){}
+    location.href = '計分板.html?game='+encodeURIComponent(code)+'&court='+c+'&fresh=1'+(takeover ? '&takeover=1' : '');
+  }
+  async function enter(c, takeover){
+    document.querySelectorAll('.court button').forEach(b=>b.disabled = true);
+    const el = document.getElementById('msg');
+    let saved=null; try{ saved = localStorage.getItem(codeKey(c)); }catch(e){}
+    try{
+      if(!navigator.onLine && saved){ go(c, saved, takeover); return; }
+      const r = await Promise.race([
+        db.ref(CFG+c+'/code').transaction(x=>x || genId(16)),
+        new Promise((_,rej)=>setTimeout(()=>rej({message:'雲端沒有回應（網路可能中斷）'}),4000))
+      ]);
+      go(c, r.snapshot.val(), takeover);
+    }catch(e){
+      if(saved){ el.textContent='網路不穩，改用這台電腦記住的 '+c+' 賽場進入（連網後會自動同步）'; el.style.display='block'; setTimeout(()=>go(c, saved, takeover), 600); return; }
+      document.querySelectorAll('.court button').forEach(b=>{ if(!b.classList.contains('take')) b.disabled = false; });
+      el.textContent = '無法進入：'+(e.code||e.message)+'。這台電腦還沒進過 '+c+' 賽場，請先連上網路再按一次。'; el.style.display = 'block';
+    }
+  }
+  ['A','B'].forEach(c=>{
+    document.getElementById('btn-'+c).onclick = ()=>enter(c, false);
+    document.getElementById('take-'+c).onclick = ()=>{
+      if(confirm(c+' 賽場顯示使用中。\n\n只有在確定原本那台已經關閉或當機時才需要接管；接管後原本那台會被踢出。\n\n確定要強制接管 '+c+' 賽場嗎？')) enter(c, true);
+    };
+  });
+
+  /* 頁籤文字跟著競賽標題（跟計分板共用同一個全域標題） */
+  db.ref(/github\.io$/.test(location.hostname) ? 'games/_config_test/eventTitle' : 'games/_config/eventTitle').on('value', snap=>{
+    const t=snap.val(); document.title = (t ? t+'｜' : '') + '選擇賽場';
+  });
+
+  db.ref(CFG).on('value', snap=>{
+    const v = snap.val() || {};
+    ['A','B'].forEach(c=>{
+      const lock = v[c] && v[c].lock;
+      const busy = !!lock && lock.sid !== SID;
+      const mine = !!lock && lock.sid === SID;
+      const box = document.getElementById('court-'+c);
+      box.classList.toggle('busy', busy); box.classList.toggle('free', !busy);
+      document.getElementById('btn-'+c).disabled = busy;
+      const mins = lock && lock.ts ? Math.max(0, Math.round((Date.now()-lock.ts)/60000)) : null;
+      box.querySelector('.st').textContent = busy ? '使用中'+(mins!==null ? '（已 '+mins+' 分鐘）' : '')
+                                           : mine ? '本機剛使用過，可直接進入' : '空閒，可選擇';
+    });
+  }, err=>{
+    const el = document.getElementById('msg'); el.textContent = '無法讀取賽場狀態：'+(err.code||err.message); el.style.display = 'block';
+  });
+  </script>
+  <script src="version.js"></script>
+</body></html>
